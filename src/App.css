@@ -9,8 +9,8 @@
 }
 
 #tablero {
-  width: 40%;
-  height: 50%;
+  width: 70%;
+  height: 70%;
   display: grid;
   grid-template-columns: 33.33% 33.33% 33.33%;
   grid-template-rows: 33.33% 33.33% 33.33%;
@@ -40,14 +40,21 @@
   box-shadow: none;
 }
 
+.juego {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  height: 100%;
+}
+
 table {
   width: 40vw;
   height: 15vh;
   background-color: rgb(255, 153, 135);
   text-align: center;
   font-size: larger;
-  /* border-top-left-radius: 1rem;
-  border-top-right-radius: 1rem; */
   border-collapse: collapse;
   border: 2px solid black
 }
@@ -71,23 +78,24 @@ thead tr th {
 }
 
 .jugadores {
-  width: 100%;
+  width: 90%;
   height: 60vh;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: space-around;
   align-items: center;
 }
 
 .jugador {
-  width: 20vw;
+  width: 30%;
   height: 70%;
-  border: 3px dotted black;
+  background-color: coral;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
   border-radius: 2rem;
+  box-shadow: 5px 11px rgba(0, 0, 0, 0.702);
 }
 
 .jugador button {
@@ -98,7 +106,11 @@ thead tr th {
 
 .jugador input {
   padding: 1rem;
-  font-size: large;
+  font-size: medium;
+}
+
+.jugador img {
+  border-radius: 1rem;
 }
 
 button {
@@ -106,4 +118,20 @@ button {
   font-size: larger;
   border-radius: 10px;
   width: 100%;
+}
+
+#tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  background-color: #222;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
 }

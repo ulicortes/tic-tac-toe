@@ -3,7 +3,6 @@ import './App.css'
 import Tablero from './components/Tablero'
 import Jugador from './components/Jugador'
 import { ManosGanadoras } from './types/Tipos';
-import Historial from './components/Historial';
 
 function App() {
   const [movimientos, setMovimiento] = useState(0);
@@ -28,26 +27,25 @@ function App() {
         }
       })
     }
-    if (movimientos === 8) {setMensaje("Empate"); setEmpate(empate + 1)}
+    if (movimientos === 8) { setMensaje("Empate"); setEmpate(empate + 1) }
     setActivo(activo === 'X' ? 'O' : 'X');
   }
 
   return (
     <div id='content'>
-      {mensaje === "" && <>
-        <h1>Juega {(activo == 'X' ? j1 : j2)}</h1>
-        <div className='jugadores'>
-          <Jugador nombre={j1} cc='X' cambio={setJ1} />
+      <div className='jugadores'>
+        <Jugador nombre={j1} cc='X' cambio={setJ1} victorias={vj1} empates={empate} />
+        {mensaje === "" && <div className='juego'>
+          <h1>Juega {(activo == 'X' ? j1 : j2)}</h1>
           <Tablero sectores={sectores} marcar={llenarTablero} />
-          <Jugador nombre={j2} cc='O' cambio={setJ2} />
+        </div>}
+        {mensaje !== "" && <div id='reinicio'>
+          <h1>{mensaje}</h1>
+          <button onClick={() => { setSectores(['', '', '', '', '', '', '', '', '']); setMovimiento(0); setActivo('X'); setMensaje("") }}>Reiniciar</button>
         </div>
-      </>}
-      {mensaje !== "" && <div id='reinicio'>
-        <h1>{mensaje}</h1>
-        <button onClick={() => { setSectores(['', '', '', '', '', '', '', '', '']); setMovimiento(0); setActivo('X'); setMensaje("") }}>Reiniciar</button>
+        }
+        <Jugador nombre={j2} cc='O' cambio={setJ2} victorias={vj2} empates={empate} />
       </div>
-      }
-      <Historial j1={j1} j2={j2} vj1={vj1} vj2={vj2} empates={empate} />
     </div>
   )
 }
