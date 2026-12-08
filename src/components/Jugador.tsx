@@ -3,7 +3,7 @@ import { useState } from "react";
 export default function Jugador({ nombre, cc, victorias, empates, cambio }: { nombre: string, cc: string, victorias: number, empates: number, cambio: (n: string) => void }) {
     const [nombreJugador, setNombreJugador] = useState(nombre);
     const [editar, setEditar] = useState(true);
-    const [previewUrl, setPreviewUrl] = useState("");
+    const [previewUrl, setPreviewUrl] = useState("user.svg");
 
     const [visible, setVisible] = useState(false);
 
@@ -24,7 +24,7 @@ export default function Jugador({ nombre, cc, victorias, empates, cambio }: { no
             onMouseEnter={() => setVisible(true)}
             onMouseLeave={() => setVisible(false)}
         >
-            <img hidden={!editar} onClick={() => setEditar(!editar)} src={previewUrl} alt="Insertar una imagen de avatar" width={300} />
+            <img hidden={!editar} onClick={() => setEditar(!editar)} src={previewUrl} alt="Insertar una imagen de avatar" width={200} />
             {visible && (
                 <div id="tooltip">
                     Victorias: {victorias} - Empates: {empates}
